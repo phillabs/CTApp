@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Analytics - Jaco Connect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "secondary": "#0d9488",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .chart-gradient { fill: url(#chart-grad); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header -->
+<header class="flex items-center bg-white dark:bg-slate-900 p-4 border-b border-slate-200 dark:border-slate-800 justify-between sticky top-0 z-10">
+<div class="flex items-center gap-3">
+<div class="text-slate-900 dark:text-slate-100 flex size-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">Business Analytics</h2>
+<p class="text-xs text-slate-500 dark:text-slate-400">Jaco Surf &amp; Spa Hub</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- KPI Cards -->
+<div class="flex flex-wrap gap-4 p-4">
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-5 bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Views</p>
+<span class="material-symbols-outlined text-secondary text-sm">visibility</span>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-2xl font-bold leading-tight">1,240</p>
+<div class="flex items-center gap-1">
+<span class="text-secondary text-xs font-bold">+12%</span>
+<span class="text-slate-400 text-[10px]">vs last month</span>
+</div>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-5 bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">New Inquiries</p>
+<span class="material-symbols-outlined text-primary text-sm">chat_bubble</span>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-2xl font-bold leading-tight">48</p>
+<div class="flex items-center gap-1">
+<span class="text-secondary text-xs font-bold">+5%</span>
+<span class="text-slate-400 text-[10px]">vs last month</span>
+</div>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-5 bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Booking Requests</p>
+<span class="material-symbols-outlined text-orange-500 text-sm">event_available</span>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-2xl font-bold leading-tight">12</p>
+<div class="flex items-center gap-1">
+<span class="text-rose-500 text-xs font-bold">-2%</span>
+<span class="text-slate-400 text-[10px]">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="flex flex-col gap-6 px-4 py-2">
+<!-- Line Chart -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Traffic Over Time</p>
+<p class="text-slate-900 dark:text-slate-100 text-2xl font-bold">8.4k <span class="text-sm font-normal text-slate-500">views</span></p>
+</div>
+<p class="text-secondary text-xs font-bold px-2 py-1 bg-secondary/10 rounded-lg">Last 30 days</p>
+</div>
+<div class="h-40 w-full">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 120">
+<defs>
+<lineargradient id="chart-grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0d9488" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#0d9488" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path class="chart-gradient" d="M0,100 Q50,80 100,90 T200,40 T300,60 T400,20 L400,120 L0,120 Z"></path>
+<path d="M0,100 Q50,80 100,90 T200,40 T300,60 T400,20" fill="none" stroke="#0d9488" stroke-width="3"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-2 px-1">
+<span class="text-[10px] font-bold text-slate-400">WEEK 1</span>
+<span class="text-[10px] font-bold text-slate-400">WEEK 2</span>
+<span class="text-[10px] font-bold text-slate-400">WEEK 3</span>
+<span class="text-[10px] font-bold text-slate-400">WEEK 4</span>
+</div>
+</div>
+<!-- Bar Chart -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-4">Engagement by Category</p>
+<div class="flex items-end justify-between h-32 gap-4 px-2">
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg relative group h-[100%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[80%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Surf</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary/20 rounded-t-lg relative h-[100%]">
+<div class="absolute bottom-0 w-full bg-secondary rounded-t-lg h-[65%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Spa</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg relative h-[100%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[45%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Tours</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary/20 rounded-t-lg relative h-[100%]">
+<div class="absolute bottom-0 w-full bg-secondary rounded-t-lg h-[90%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase">Food</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Performing Listings -->
+<div class="px-4 py-6">
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold mb-4">Top Performing Listings</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-4 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+<div class="size-14 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Surfer catching a wave in Jaco beach" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcVFXnw43Rnekjw7-3xAi0vH4RzkofvJ_uqzc2dD4wOwuhlYJWlyHGhKsfwD-rbHqcBj8ZrIelxMJQ9vN_SwlLvctLS9cB2afXKNaA7KZP2eePHENpCKZ7qaCQuqvuqK0K0dd9mpfZZANtvuqo9Vg5NWXRSGldXV-oyF4s-9mj9GApczJYsQgHWcsaz6-EFeAE48N49l7mH16A_zlbupBcX-yBZObZqJinPFlrbt0MPHPrUy3H5FN3P3SnH2bbRwY5irwfUE5vCHk4"/>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-slate-100">Sunset Surf Lessons</h4>
+<p class="text-xs text-slate-500">420 views • 18 bookings</p>
+</div>
+<div class="text-secondary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+<div class="size-14 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Relaxing massage treatment with tropical flowers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVdqDVo8DOQHnp4gvM83zR9xu84bzsJnMjMg_aG0bY6IbP5KL_lBiO-Vei73kDkEr6Y7UGLOce8H-ty3S6X1e8D_XGZbMaaKFdbkBALRuw_Y-EU2NSjs4mwAQ916iAKRWGr3MmEBopocAsArV9GoAfnCsZMmwK_QIA-URjSFajGXMW0wphConrUXmSJ31PyerMCsXlmwN-M3nu4ni_LtvTtDTw-47YDZFcXUV5_etyDAy5GxXj6jEjN0wN7hEFY65QViGdqiRxC8e1"/>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-slate-100">Deep Tissue Massage</h4>
+<p class="text-xs text-slate-500">315 views • 12 bookings</p>
+</div>
+<div class="text-secondary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity Log -->
+<div class="px-4 pb-24">
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold mb-4">Recent Activity</h3>
+<div class="flex flex-col gap-4 border-l-2 border-slate-200 dark:border-slate-800 ml-2 pl-6 relative">
+<div class="relative">
+<div class="absolute -left-[31px] top-1 size-3 rounded-full bg-primary border-2 border-white dark:border-background-dark"></div>
+<p class="text-xs font-bold text-slate-400 uppercase">Today, 10:24 AM</p>
+<p class="text-sm text-slate-800 dark:text-slate-200"><span class="font-bold">New Inquiry</span> from Maria R. regarding "Sunset Surf Lessons"</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] top-1 size-3 rounded-full bg-secondary border-2 border-white dark:border-background-dark"></div>
+<p class="text-xs font-bold text-slate-400 uppercase">Today, 08:15 AM</p>
+<p class="text-sm text-slate-800 dark:text-slate-200"><span class="font-bold">Booking Confirmed</span> for Private Yoga Session (2 pax)</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[31px] top-1 size-3 rounded-full bg-slate-400 border-2 border-white dark:border-background-dark"></div>
+<p class="text-xs font-bold text-slate-400 uppercase">Yesterday, 06:45 PM</p>
+<p class="text-sm text-slate-800 dark:text-slate-200"><span class="font-bold">Listing Featured</span>: Your shop is trending in "Health &amp; Wellness"</p>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-20 flex gap-2 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pb-6 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-bold leading-normal tracking-wider uppercase">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">analytics</span>
+<p class="text-[10px] font-bold leading-normal tracking-wider uppercase">Analytics</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<p class="text-[10px] font-bold leading-normal tracking-wider uppercase">Listings</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-bold leading-normal tracking-wider uppercase">Profile</p>
+</a>
+</nav>
+</div>
+</body></html>

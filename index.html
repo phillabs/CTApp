@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Jaco Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'jaco-teal': '#008080',
+            'jaco-sand': '#F4E4BC',
+            'jaco-orange': '#FF8C42',
+            'jaco-sunset': '#FD5E53'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { margin: 0; overflow: hidden; background: #f9fafb; }
+    #screen-frame {
+      width: 100%;
+      height: calc(100vh - 60px);
+      border: none;
+      display: block;
+    }
+    .nav-item.active { color: #008080; }
+    .nav-item.active span { font-weight: 700; }
+    .nav-item:not(.active) { color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <iframe id="screen-frame" src="stitch/jaco_connect_dashboard_food_added/code.html"></iframe>
+
+  <!-- Shell Navigation -->
+  <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-4 flex justify-around items-center z-50" style="height:60px;">
+    <button class="nav-item active flex flex-col items-center p-1" onclick="navigate('home')">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+      <span class="text-[10px] mt-1">Home</span>
+    </button>
+    <button class="nav-item flex flex-col items-center p-1" onclick="navigate('events')">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+      <span class="text-[10px] mt-1">Events</span>
+    </button>
+    <div class="relative -top-5">
+      <button id="fab-btn" class="bg-[#008080] text-white p-3 rounded-full shadow-lg border-4 border-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+      </button>
+    </div>
+    <button class="nav-item flex flex-col items-center p-1" onclick="navigate('messages')">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+      <span class="text-[10px] mt-1">Messages</span>
+    </button>
+    <button class="nav-item flex flex-col items-center p-1" onclick="navigate('profile')">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+      <span class="text-[10px] mt-1">Profile</span>
+    </button>
+  </nav>
+
+  <!-- Screen Menu -->
+  <div id="screen-menu" class="fixed inset-0 z-40 hidden">
+    <div class="absolute inset-0 bg-black/40" onclick="closeMenu()"></div>
+    <div class="absolute bottom-20 left-4 right-4 bg-white rounded-2xl shadow-2xl p-4 max-h-[70vh] overflow-y-auto z-50">
+      <h3 class="text-lg font-bold text-gray-800 mb-3">All Screens</h3>
+      <div class="grid grid-cols-2 gap-2" id="menu-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const routes = {
+      home: 'stitch/jaco_connect_dashboard_food_added/code.html',
+      events: 'stitch/jaco_events/code.html',
+      messages: 'stitch/business_messaging_inbox/code.html',
+      profile: 'stitch/user_profile_business_management/code.html',
+      register: 'stitch/register_business/code.html',
+      'real-estate': 'stitch/real_estate_listings/code.html',
+      restaurants: 'stitch/restaurant_listings/code.html',
+      wellness: 'stitch/massage_wellness_board/code.html',
+      'thread-1': 'stitch/message_thread_view_1/code.html',
+      'thread-2': 'stitch/message_thread_view_2/code.html',
+      'thread-book': 'stitch/message_thread_with_book_now_shortcut/code.html',
+      'booking-1': 'stitch/booking_confirmation_1/code.html',
+      'booking-2': 'stitch/booking_confirmation_2/code.html',
+      'booking-success': 'stitch/booking_successful/code.html',
+      analytics: 'stitch/business_analytics/code.html',
+      rating: 'stitch/dashboard_with_rating_pop_up/code.html',
+      'desktop-home': 'stitch/jaco_connect_dashboard_desktop/code.html',
+      'desktop-real-estate': 'stitch/real_estate_listings_desktop/code.html',
+      'desktop-restaurants': 'stitch/restaurant_listings_desktop/code.html',
+      'desktop-analytics': 'stitch/business_analytics_desktop/code.html',
+      'desktop-messages': 'stitch/business_messages_desktop/code.html',
+    };
+
+    const labels = {
+      home: 'Dashboard', events: 'Events', messages: 'Messages',
+      profile: 'Profile', register: 'Register Business',
+      'real-estate': 'Real Estate', restaurants: 'Restaurants',
+      wellness: 'Wellness', 'thread-1': 'Message Thread 1',
+      'thread-2': 'Message Thread 2', 'thread-book': 'Thread + Book Now',
+      'booking-1': 'Booking Confirm 1', 'booking-2': 'Booking Confirm 2',
+      'booking-success': 'Booking Success', analytics: 'Analytics',
+      rating: 'Rating Popup', 'desktop-home': 'Desktop Home',
+      'desktop-real-estate': 'Desktop Real Estate',
+      'desktop-restaurants': 'Desktop Restaurants',
+      'desktop-analytics': 'Desktop Analytics',
+      'desktop-messages': 'Desktop Messages',
+    };
+
+    const navMap = { home: 0, events: 1, messages: 3, profile: 4 };
+    const frame = document.getElementById('screen-frame');
+
+    function navigate(route) {
+      if (!routes[route]) return;
+      frame.src = routes[route];
+      location.hash = route;
+      updateNav(route);
+      closeMenu();
+    }
+
+    function updateNav(route) {
+      document.querySelectorAll('#bottom-nav .nav-item').forEach(btn => btn.classList.remove('active'));
+      const idx = navMap[route];
+      if (idx !== undefined) {
+        document.querySelectorAll('#bottom-nav .nav-item')[idx]?.classList.add('active');
+      }
+    }
+
+    // After each iframe loads, inject CSS to hide its own nav
+    frame.addEventListener('load', function() {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+
+        // Inject style to hide iframe's fixed bottom nav and adjust padding
+        const style = doc.createElement('style');
+        style.textContent = `
+          body { padding-bottom: 0 !important; min-height: auto !important; }
+        `;
+        doc.head.appendChild(style);
+
+        // Find and hide any fixed bottom element (nav or div)
+        doc.querySelectorAll('*').forEach(el => {
+          const cls = el.getAttribute('class') || '';
+          if (cls.includes('fixed') && cls.includes('bottom-0')) {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        });
+
+        // Also wire up category clicks on dashboard
+        const cats = doc.querySelectorAll('[data-purpose="categories-section"] .bg-white');
+        const catRoutes = ['real-estate', null, 'events', 'wellness', 'restaurants'];
+        cats.forEach((cat, i) => {
+          if (catRoutes[i]) {
+            cat.style.cursor = 'pointer';
+            cat.addEventListener('click', () => window.parent.navigate(catRoutes[i]));
+          }
+        });
+
+        const regBtn = doc.querySelector('[data-purpose="register-business-section"] button');
+        if (regBtn) regBtn.addEventListener('click', () => window.parent.navigate('register'));
+      } catch(e) { /* cross-origin guard */ }
+    });
+
+    // Build screen menu
+    const menuGrid = document.getElementById('menu-grid');
+    Object.entries(labels).forEach(([key, label]) => {
+      const btn = document.createElement('button');
+      btn.className = 'text-left p-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors border border-gray-100';
+      btn.textContent = label;
+      btn.onclick = () => navigate(key);
+      menuGrid.appendChild(btn);
+    });
+
+    // FAB opens screen menu
+    document.getElementById('fab-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('screen-menu').classList.toggle('hidden');
+    });
+
+    function closeMenu() {
+      document.getElementById('screen-menu').classList.add('hidden');
+    }
+
+    // Hash routing
+    function handleHash() {
+      const hash = location.hash.replace('#', '');
+      if (hash && routes[hash]) navigate(hash);
+    }
+    window.addEventListener('hashchange', handleHash);
+    if (location.hash) handleHash();
+  </script>
+</body>
+</html>

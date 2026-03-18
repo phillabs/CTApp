@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Public Sans", sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 md:px-10 py-3">
+<div class="mx-auto flex max-w-7xl items-center justify-between gap-8">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">restaurant_menu</span>
+<h2 class="text-xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white">Jaco Connect</h2>
+</div>
+<div class="hidden md:flex w-80">
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+<span class="material-symbols-outlined text-slate-400">search</span>
+</div>
+<input class="block w-full rounded-xl border-none bg-slate-100 dark:bg-slate-800 py-2 pl-10 pr-3 text-sm placeholder-slate-500 focus:ring-2 focus:ring-primary dark:text-white" placeholder="Search cuisines, restaurants..." type="text"/>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Explore</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Reservations</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Orders</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<div class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary/20 bg-slate-200" data-alt="User profile avatar placeholder">
+<img alt="Profile" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCly2OL5xiVkgw3k0KF0nyg-nMurXdqFYlDeB21oKB7Wo4SrCnFTvfcTL2MMOQxpwbded-VdLhzLuEBB1i2hPilN-rztVBzxruX7rlAQGcPkn5bhv3UYHl3BsO9rZYVRbYgeVsNKFshrWNGRe_X36zEvQWnh30JtLc5Qw_9AdX790AOysZFNRSntLQQ-E8_spRgZmHZ_dUDLaAROp2IMRyIZu5KaacaWvLmH02uHt0MlWoDrKrBOyKnvUiM2N93atgKTQ5nq8bgfQy8"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="mx-auto flex w-full max-w-7xl grow gap-8 px-6 py-8 md:px-10">
+<!-- Sidebar Filter -->
+<aside class="hidden w-64 shrink-0 flex-col gap-8 md:flex">
+<section>
+<h3 class="mb-4 text-lg font-bold">Filters</h3>
+<div class="flex flex-col gap-2">
+<button class="flex items-center gap-3 rounded-xl bg-primary px-3 py-2.5 text-white transition-all">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-sm font-semibold">All Cuisines</span>
+</button>
+<button class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">lunch_dining</span>
+<span class="text-sm font-semibold">Fast Food</span>
+</button>
+<button class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">dinner_dining</span>
+<span class="text-sm font-semibold">Fine Dining</span>
+</button>
+<button class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">local_cafe</span>
+<span class="text-sm font-semibold">Cafe &amp; Bakery</span>
+</button>
+<button class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+<span class="material-symbols-outlined">icecream</span>
+<span class="text-sm font-semibold">Desserts</span>
+</button>
+</div>
+</section>
+<section>
+<h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-400">Refine Search</h3>
+<div class="space-y-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium group-hover:text-primary">Open Now</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium group-hover:text-primary">Free Delivery</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="h-5 w-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium group-hover:text-primary">Rating 4.5+</span>
+</label>
+</div>
+</section>
+<section>
+<h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-400">Price Range</h3>
+<div class="flex gap-2">
+<button class="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 py-2 text-xs font-bold hover:border-primary hover:text-primary transition-all">$</button>
+<button class="flex-1 rounded-lg border-2 border-primary bg-primary/5 py-2 text-xs font-bold text-primary">$$</button>
+<button class="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 py-2 text-xs font-bold hover:border-primary hover:text-primary transition-all">$$$</button>
+<button class="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 py-2 text-xs font-bold hover:border-primary hover:text-primary transition-all">$$$$</button>
+</div>
+</section>
+</aside>
+<!-- Main Content -->
+<div class="flex-1">
+<div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+<div>
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white md:text-4xl">Restaurant Listings</h1>
+<p class="mt-2 text-slate-500 dark:text-slate-400">Discover 124 top-rated restaurants near you in Jaco</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm font-medium text-slate-500">Sort by:</span>
+<button class="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 px-4 py-2 text-sm font-bold transition-all hover:bg-slate-200 dark:hover:bg-slate-700">
+                        Popularity
+                        <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Quick Filter Chips (Mobile/Desktop) -->
+<div class="mb-8 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<button class="whitespace-nowrap rounded-full bg-primary/10 px-5 py-2 text-sm font-bold text-primary border border-primary/20">All Offers</button>
+<button class="whitespace-nowrap rounded-full bg-slate-100 dark:bg-slate-800 px-5 py-2 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Under 30 min</button>
+<button class="whitespace-nowrap rounded-full bg-slate-100 dark:bg-slate-800 px-5 py-2 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">New on Jaco</button>
+<button class="whitespace-nowrap rounded-full bg-slate-100 dark:bg-slate-800 px-5 py-2 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">Healthy</button>
+</div>
+<!-- Restaurant Grid -->
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<!-- Card 1 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-200" data-alt="Gourmet steak and wine on a rustic table">
+<img alt="The Golden Spoon" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1EH-aAWNjGIdFqr2sNfplvif26iDFaqP7m-XWldhs0uYPqGhvJXweM3ZpcIOvWEo8uT6pF2TA_txsQNnZRifeTErpQy49JwY57mYqfVgWC-tZEJu97UASWRrMdox3BeFqQS2oBwoaXiTfUIgIk-Z0ZfuOU2Zn9M7NWR4RmNseE0XWLBZOR1cZHjXsI76vOTLLo8rV_-caZeStNnuXRv_YtLLqqX6qZBhlncxyzh28lE2MigAPoCGLjj6XHYAyZ_rdnKrzEDv4mqmG"/>
+<div class="absolute right-3 top-3 rounded-lg bg-white/90 dark:bg-slate-900/90 px-2 py-1 text-xs font-bold text-primary shadow-sm backdrop-blur-sm">
+                            PROMO
+                        </div>
+<div class="absolute left-3 top-3 rounded-lg bg-green-500 px-2 py-1 text-xs font-bold text-white shadow-sm">
+                            OPEN NOW
+                        </div>
+</div>
+<div class="flex flex-col p-4">
+<div class="flex items-start justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">The Golden Spoon</h3>
+<div class="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs font-bold">
+<span class="material-symbols-outlined text-amber-500 text-sm">star</span>
+                                4.8
+                            </div>
+</div>
+<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Fine Dining • Steaks • $$$</p>
+<div class="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-700 pt-4">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">25-35 min</span>
+</div>
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">delivery_dining</span>
+<span class="text-xs font-medium">Free</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-200" data-alt="Traditional handmade Italian pasta with tomato sauce">
+<img alt="Pasta House" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM8Sg-gEIJUktapeDPKEsaWjnv4_IDrqXO8_0bCncSDT37v5stoe5m9VTn7VwSKi-bM5l3n7yOoVxEt3N17eqkOesFm7DWuuKOSKk0YhrxhDH9HL4Ge3w0ImjqLfoCf_xSyBTJdP1920V91q83ZfUzYPVxRkZznYAoLR6cLz3d3y_KEKFsY7VcyN0vU4mXS_C0oBPOuKw4PLNyyA-JFUEOwNAEE3FMZ-T4rgK8x9lqRp0YkHgWVvGa584fYSS-VAdF4In7b587uruu"/>
+<div class="absolute left-3 top-3 rounded-lg bg-slate-500 px-2 py-1 text-xs font-bold text-white shadow-sm">
+                            CLOSED
+                        </div>
+</div>
+<div class="flex flex-col p-4">
+<div class="flex items-start justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Pasta House</h3>
+<div class="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs font-bold">
+<span class="material-symbols-outlined text-amber-500 text-sm">star</span>
+                                4.5
+                            </div>
+</div>
+<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Italian • Homemade • $$</p>
+<div class="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-700 pt-4">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">40-50 min</span>
+</div>
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">delivery_dining</span>
+<span class="text-xs font-medium">$2.99</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-200" data-alt="Large juicy cheeseburger with fries on the side">
+<img alt="Burger Joint" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANAskEZMxagisCGhULUEN-Doa3AN9mgAUkzR6Q0N1XIM-xY5L1x5eowERy3OdbFttWZQ2DAU3lAyVttkOZc5Wi8ieBSDrOrJOgwach9RrYUrWolZaDIt_PDWmHVDJmGrjnlpBnebNcqz9YWcaeqh7oGTHjUTzoWAIniY5gxr2BQFuE7ujof-UwBA0_zBpbOZoO4dBMChzJ6_aVnpQ8vg4yftdFhtFyZTzW4mRUVaEVQCSJ7_u-Pr_J5oadq9Fu9ZexZG2SOFM7VIXu"/>
+<div class="absolute left-3 top-3 rounded-lg bg-green-500 px-2 py-1 text-xs font-bold text-white shadow-sm">
+                            OPEN NOW
+                        </div>
+</div>
+<div class="flex flex-col p-4">
+<div class="flex items-start justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Burger Joint</h3>
+<div class="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs font-bold">
+<span class="material-symbols-outlined text-amber-500 text-sm">star</span>
+                                4.2
+                            </div>
+</div>
+<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">American • Fast Food • $</p>
+<div class="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-700 pt-4">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">15-25 min</span>
+</div>
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">delivery_dining</span>
+<span class="text-xs font-medium">Free</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-200" data-alt="Artistic sushi platter with salmon and tuna nigiri">
+<img alt="Sushi Zen" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJSjUqX5_78tzhC7v2TxHhdqoTpoWmjujBhUXMRCAfEqdeLi4SxvoJ1nVNGC_UpSS0oBHoFB23T5cHGuwYd4wxZzmxbNLGXTGwM7ywtvD8tAQF8HgZ5YxjsafCnxQHBjbhnn2fh-hLG_qeHKnQzviPHhyF4x0q0olcfKWISa4qWF4Yu2Ebz3yQD57SqQZ7Vh2Kl2Q27M7tFWNxYq00HdXXNhCLcEgmRxxi2_auqcRm6jylbXBrigMqoDPLRNh7JLbMhPbJgZh3Q6iS"/>
+<div class="absolute left-3 top-3 rounded-lg bg-green-500 px-2 py-1 text-xs font-bold text-white shadow-sm">
+                            OPEN NOW
+                        </div>
+</div>
+<div class="flex flex-col p-4">
+<div class="flex items-start justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Sushi Zen</h3>
+<div class="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs font-bold">
+<span class="material-symbols-outlined text-amber-500 text-sm">star</span>
+                                4.9
+                            </div>
+</div>
+<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Japanese • Seafood • $$$</p>
+<div class="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-700 pt-4">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">30-45 min</span>
+</div>
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">delivery_dining</span>
+<span class="text-xs font-medium">$4.50</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-200" data-alt="Vibrant healthy buddha bowl with colorful vegetables">
+<img alt="Green Leaf" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKXocrAt7M_TL5rkAzt16Z8LPcW7X_3E-PAdQH9CVTuFfjaMxt-jsODWU91lKOGG6loRYVVES4WMvvRHmbh3tCKWnIj6Mkut1nkLkVm95uvOZ590Mosntv2UgtOTyA7HytOSKVEUmT1uYi4xfekjolb2D9h3L5cuIaOGvBC5zdXfhr13qn8ZlBsMLZ-D4AU3_IzA0kQQSTpWu2bgbC4T46M1toMxdpmpr24fS_BykVBtxaNXpN8oLlTyW2MX0Wu6W2clnX3GvbQCGq"/>
+<div class="absolute left-3 top-3 rounded-lg bg-green-500 px-2 py-1 text-xs font-bold text-white shadow-sm">
+                            OPEN NOW
+                        </div>
+<div class="absolute right-3 top-3 rounded-lg bg-primary px-2 py-1 text-xs font-bold text-white shadow-sm">
+                            VEGAN
+                        </div>
+</div>
+<div class="flex flex-col p-4">
+<div class="flex items-start justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Green Leaf</h3>
+<div class="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs font-bold">
+<span class="material-symbols-outlined text-amber-500 text-sm">star</span>
+                                4.7
+                            </div>
+</div>
+<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Vegan • Healthy • $$</p>
+<div class="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-700 pt-4">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">20-30 min</span>
+</div>
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">delivery_dining</span>
+<span class="text-xs font-medium">Free</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group flex flex-col overflow-hidden rounded-xl bg-white dark:bg-slate-800 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl dark:shadow-none border border-slate-100 dark:border-slate-700">
+<div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-200" data-alt="Traditional Mexican tacos with lime and fresh salsa">
+<img alt="Taco Town" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQfIkwcPXwe76kGajk3TrwuYvZisp092isT08z-98LQxBmOLqveQXa_hCT4mxD5kmr_hnYcH2B8PgvsAdlB5LEXRpp0TS-D86nNuk6wo3Bw8VRtBpe-sa8_NX82kncKqVjxq6uvBEpQLJhUDS7MysFcj23hWq5QY-Ay5JkiwBA5YSkbtBoe7uz-HT3Zf3C31bL9kpAf5Ht7K0gFU4FFukpDG6BeVO6E-WW3zdqscSkINDXNj_lnrRNQ4WNfFjBKJZLowtyOX8CoCKd"/>
+<div class="absolute left-3 top-3 rounded-lg bg-green-500 px-2 py-1 text-xs font-bold text-white shadow-sm">
+                            OPEN NOW
+                        </div>
+</div>
+<div class="flex flex-col p-4">
+<div class="flex items-start justify-between">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Taco Town</h3>
+<div class="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-700 px-2 py-1 text-xs font-bold">
+<span class="material-symbols-outlined text-amber-500 text-sm">star</span>
+                                4.0
+                            </div>
+</div>
+<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Mexican • Street Food • $</p>
+<div class="mt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-700 pt-4">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">10-20 min</span>
+</div>
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">delivery_dining</span>
+<span class="text-xs font-medium">$1.50</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex items-center justify-center gap-2">
+<button class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="h-10 w-10 rounded-xl bg-primary text-sm font-bold text-white">1</button>
+<button class="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700">2</button>
+<button class="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700">3</button>
+<span class="px-2 font-bold text-slate-400">...</span>
+<button class="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-bold hover:bg-slate-200 dark:hover:bg-slate-700">12</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 hover:bg-primary/10 hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Area -->
+<footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-12 md:px-10">
+<div class="mx-auto max-w-7xl">
+<div class="grid grid-cols-1 gap-12 md:grid-cols-4">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">restaurant_menu</span>
+<h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Jaco Connect</h2>
+</div>
+<p class="mt-4 text-sm text-slate-500">Connecting food lovers with the finest local culinary experiences in the city since 2021.</p>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Company</h4>
+<ul class="mt-4 space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Partner with Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Support</h4>
+<ul class="mt-4 space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Safety Information</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Refund Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">Social</h4>
+<div class="mt-4 flex gap-4">
+<a class="h-10 w-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="h-10 w-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+</a>
+</div>
+</div>
+</div>
+<div class="mt-12 border-t border-slate-100 dark:border-slate-800 pt-8 text-center text-xs text-slate-400">
+                © 2024 Jaco Connect Inc. All rights reserved.
+            </div>
+</div>
+</footer>
+</div>
+</body></html>

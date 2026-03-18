@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Public Sans", sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-10 flex items-center justify-between px-4 py-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Confirm Booking</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</nav>
+<main class="flex-1 overflow-y-auto px-4 py-6 max-w-md mx-auto w-full">
+<!-- Progress Indicator (Optional but nice for UX) -->
+<div class="flex items-center justify-center gap-2 mb-8">
+<div class="h-1.5 w-12 rounded-full bg-primary"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary"></div>
+</div>
+<!-- Section Title -->
+<div class="mb-6">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Review your trip</h2>
+<p class="text-slate-500 dark:text-slate-400">Everything looks ready for your adventure in Jaco.</p>
+</div>
+<!-- Booking Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-800 mb-6">
+<div class="h-48 w-full bg-slate-200 dark:bg-slate-800 relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Golden hour surfing at Jaco beach Costa Rica" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCdyLnTj7_FcDui3PaMYUWO8I4t2c1T9DzWWtL9wDSZ1CIYYCeAFr-mgD4D3FT_6S20DXhIAlOx6UpEaJm8DA0KqP7qnsnRCzQ0Y8NvqIiKT7KB7TFKQfT0zVU0M0mN8yYtaNU8IyS9PMRfB3nvVL96_Iw73EqZSoDvDMysaTgBqumRqhhHfk7ycB0zvnPyesl6SXGsxakeg0lsM8KuVu1IRNR4g5sZ23AUzWY-8kZY8Ri0aKJVolvusV4ABxs7tZpW6mUOg7wvbr2v')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="px-2 py-1 bg-primary text-white text-xs font-bold rounded uppercase tracking-wider">Most Popular</span>
+<h3 class="text-white text-xl font-bold mt-1">Sunset Surf Lessons</h3>
+</div>
+</div>
+<div class="p-5 space-y-4">
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+</div>
+<div>
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Date &amp; Time</p>
+<p class="text-base font-medium">Friday, Oct 27 at 5:00 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">group</span>
+</div>
+<div>
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Guests</p>
+<p class="text-base font-medium">2 Adults</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</p>
+<p class="text-base font-medium" data-location="Jaco Beach, Costa Rica">Jaco Beach, South End</p>
+</div>
+</div>
+</div>
+<!-- Price Summary -->
+<div class="border-t border-slate-100 dark:border-slate-800 p-5 bg-slate-50/50 dark:bg-slate-800/50">
+<div class="flex justify-between items-center mb-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm">2x Lessons ($60.00 ea)</p>
+<p class="font-medium">$120.00</p>
+</div>
+<div class="flex justify-between items-center mb-4">
+<p class="text-slate-500 dark:text-slate-400 text-sm">Service Fee</p>
+<p class="font-medium text-green-600 dark:text-green-400">Free</p>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-700">
+<p class="text-base font-bold">Total Price</p>
+<p class="text-2xl font-bold text-primary">$120.00</p>
+</div>
+</div>
+</div>
+<!-- Terms Agreement -->
+<div class="px-1 mb-10">
+<label class="flex items-start gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary focus:ring-offset-background-light dark:focus:ring-offset-background-dark bg-transparent transition-all" type="checkbox"/>
+</div>
+<span class="text-sm text-slate-600 dark:text-slate-400 leading-snug">
+                    I agree to the <a class="text-primary hover:underline font-medium" href="#">Terms of Service</a> and the 24-hour <a class="text-primary hover:underline font-medium" href="#">Cancellation Policy</a>.
+                </span>
+</label>
+</div>
+</main>
+<!-- Bottom Actions -->
+<footer class="sticky bottom-0 bg-background-light dark:bg-background-dark p-4 border-t border-slate-200 dark:border-slate-800 max-w-md mx-auto w-full">
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2">
+<span>Confirm Booking</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="w-full bg-transparent border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-semibold py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                Cancel
+            </button>
+</div>
+</footer>
+</body></html>

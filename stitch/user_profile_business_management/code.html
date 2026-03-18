@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jaco Connect - User Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased min-h-screen">
+<div class="max-w-md mx-auto bg-background-light dark:bg-background-dark min-h-screen flex flex-col">
+<!-- Header -->
+<header class="flex items-center px-4 py-4 justify-between sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Profile</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex items-center justify-center rounded-xl p-2 bg-primary/10 text-primary">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- User Info -->
+<section class="flex flex-col items-center px-4 py-6">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 border-4 border-white dark:border-slate-800 shadow-lg" data-alt="Professional headshot of a smiling man with facial hair" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCjOhNlCSpDaWiSIcf41BOenpVrySfmRwa0HehrTkL1u4AHJsUed1q1v5jaQD6KHSxi7X6xOiscCUDN2y2b6hVkvH7HkvEzum-ZTleVyhnX5QNZJUheeiqjJBTmajQD-6OzcRlub4tIlDaLtc249jUD5u_aO-lK1-5Ct6A3I2ALxkjrGnYFuZAQbUc_xXWLSQlQfkJfyZOzchVu5V-n72jV82gAn9cvw7h5pPozG1RURRR3etwr3UQwqgFNlRfJevXphTLFGT8cb1x5");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white p-1.5 rounded-full border-2 border-white dark:border-slate-800">
+<span class="material-symbols-outlined text-sm block">edit</span>
+</div>
+</div>
+<div class="mt-4 text-center">
+<h1 class="text-2xl font-bold tracking-tight">Mateo Solano</h1>
+<div class="flex items-center justify-center gap-1 text-primary mt-1">
+<span class="material-symbols-outlined text-base">location_on</span>
+<p class="text-sm font-medium">Jaco, Costa Rica</p>
+</div>
+</div>
+</section>
+<!-- Main Content -->
+<main class="flex-1 px-4 pb-24 space-y-8">
+<!-- Manage My Business Section -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-lg font-bold tracking-tight">Manage My Business</h3>
+<span class="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded-full uppercase tracking-wider">Business Owner</span>
+</div>
+<div class="rounded-xl overflow-hidden shadow-sm bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+<div class="h-32 bg-center bg-no-repeat bg-cover" data-alt="Group of people taking a surf lesson on a sunny tropical beach" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD25ijhbEisiZz-0rkTp8pxEd_bE0zKa5ecEs4gjXX7cp0LznjkCuhyiZhW2qyg2od7Kh6VhjPTwn0bGexzNVYnoFx8CUrNYbm36NSCoFLfk7t9HxJBsMFGTUaOZK3jtxJrCTAoIQVAMu0CR7gY4wRzABgZ8h8JsYrxUslk-rl_xO3BNo6QKKaM4vUT8Zs1bl6H4juOX-4eQiZAmmlS89j0oubDGhKYovaywugXGmYmAo2NgYU41K1gsQ0GqJm-tYpvTpzG640jI04K");'>
+</div>
+<div class="p-4">
+<div class="mb-4">
+<p class="text-lg font-bold leading-tight">Pura Vida Surf School</p>
+<div class="flex items-center gap-1 text-slate-500 dark:text-slate-400 text-sm mt-1">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span>Registered Business • Jaco Beach</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg bg-background-light dark:bg-background-dark border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+<span class="text-[10px] font-bold uppercase">Edit</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg bg-background-light dark:bg-background-dark border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-primary">bar_chart</span>
+<span class="text-[10px] font-bold uppercase">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 p-2 rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined">campaign</span>
+<span class="text-[10px] font-bold uppercase">Promote</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Account Settings -->
+<section>
+<h3 class="text-lg font-bold tracking-tight mb-3">Account Settings</h3>
+<div class="bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-800">
+<a class="flex items-center justify-between p-4 group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="font-medium">Personal Information</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<span class="font-medium">Notifications</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<span class="font-medium">Security</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- Support -->
+<section>
+<h3 class="text-lg font-bold tracking-tight mb-3">Support</h3>
+<div class="bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-800">
+<a class="flex items-center justify-between p-4 group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">help</span>
+</div>
+<span class="font-medium">Help Center</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 group" href="#">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<span class="font-medium">Contact Us</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</a>
+</div>
+</section>
+<!-- Logout -->
+<button class="w-full py-4 text-center font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl transition-colors">
+                Log Out
+            </button>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto border-t border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-4 pb-6 pt-2 z-20">
+<div class="flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 flex-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 flex-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium uppercase">Explore</span>
+</a>
+<a class="flex flex-col items-center gap-1 flex-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="text-[10px] font-medium uppercase">Business</span>
+</a>
+<a class="flex flex-col items-center gap-1 flex-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">person</span>
+<span class="text-[10px] font-bold uppercase">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

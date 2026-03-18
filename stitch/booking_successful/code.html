@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Booking Confirmed - Jaco Connect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "secondary": "#14b8a6", // Teal accent for success/indicators
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header / Top Bar -->
+<header class="flex items-center justify-between p-4 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">close</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Booking Status</h2>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="flex-1 overflow-y-auto px-4 pb-24">
+<!-- Success Indicator Section -->
+<div class="flex flex-col items-center justify-center py-10 text-center">
+<div class="relative mb-6">
+<!-- Celebration Graphic Background Ring -->
+<div class="absolute inset-0 bg-secondary/10 dark:bg-secondary/20 rounded-full scale-150 blur-xl"></div>
+<div class="relative bg-secondary text-white w-24 h-24 rounded-full flex items-center justify-center shadow-lg shadow-secondary/30">
+<span class="material-symbols-outlined text-5xl font-bold">check</span>
+</div>
+</div>
+<h1 class="text-3xl font-bold tracking-tight mb-3">Booking Confirmed!</h1>
+<p class="text-slate-600 dark:text-slate-400 max-w-xs mx-auto leading-relaxed">
+                We've sent a confirmation email to you and the business owner.
+            </p>
+</div>
+<!-- Booking Summary Card -->
+<div class="bg-white dark:bg-slate-800/50 rounded-xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 mb-8">
+<h3 class="text-sm font-semibold uppercase tracking-wider text-primary mb-4">Summary</h3>
+<div class="space-y-5">
+<!-- Activity Info -->
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0">
+<img alt="Sunset Surfing Session" class="w-full h-full object-cover" data-alt="Close up of a surfboard on a tropical beach at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDytbQB5DHEy8oLL9Tqe3N2MEdiuelwZW9BG7aFDjVWR12jpm4KQ32xN-K_5b_mJRUylchTzeeccXIT2-0mUBjp51dkJiSB8qgfGUE6SYCVPt5LNcpVnt2Fe4c_oIHTPtQjzt1ZiC3HTpoF5RUXSSbNmVphMTNvKycd21xTKT8UZWKTlgPBoE8okgQvrcWSY_plG2zQ3h-h8RzpSxo9PgCxZ-HFhFGL_jo0q8UBLUvh6uOjZ5EMOOVOiY1omxJ5WV2JQoBm6-bzIV69"/>
+</div>
+<div class="flex flex-col justify-center">
+<p class="font-bold text-lg">Sunset Surf Lesson</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Jaco Surf Academy</p>
+</div>
+</div>
+<hr class="border-slate-100 dark:border-slate-700"/>
+<!-- Details Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">calendar_today</span>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">Date</p>
+<p class="text-sm font-medium">Sat, Oct 24, 2023</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">schedule</span>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">Time</p>
+<p class="text-sm font-medium">4:30 PM - 6:30 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-3 col-span-2">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+<div>
+<p class="text-[10px] text-slate-400 uppercase font-bold">Location</p>
+<p class="text-sm font-medium">Playa Jaco, South End Entrance</p>
+</div>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark/50 rounded-lg p-3 flex justify-between items-center">
+<p class="text-xs font-medium">Reference ID: #JC-99281</p>
+<p class="text-xs text-primary font-bold">PAID</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined">event</span>
+                Add to Calendar
+            </button>
+<button class="w-full bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 font-bold py-4 rounded-xl transition-transform active:scale-95">
+                View My Bookings
+            </button>
+<button class="w-full text-slate-500 dark:text-slate-400 font-medium py-3 text-sm hover:underline">
+                Return to Dashboard
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pb-4 pt-2">
+<div class="flex gap-2 max-w-md mx-auto">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">home</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">search</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Explore</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">calendar_month</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Bookings</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Profile</p>
+</a>
+</div>
+</nav>
+</body></html>

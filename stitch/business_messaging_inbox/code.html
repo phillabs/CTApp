@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Jaco Connect - Messages</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between px-4 py-4 bg-background-light dark:bg-background-dark border-b border-primary/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">chat_bubble</span>
+<h1 class="text-2xl font-bold tracking-tight">Messages</h1>
+</div>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full bg-slate-200/50 dark:bg-slate-800/50 border border-transparent focus-within:border-primary/50 transition-colors">
+<div class="flex items-center justify-center pl-4 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl bg-transparent border-none focus:ring-0 px-3 text-base font-normal placeholder:text-slate-500 dark:placeholder:text-slate-400" placeholder="Search conversations..." value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Tabs -->
+<div class="pb-1 px-4">
+<div class="flex border-b border-primary/10 gap-6">
+<a class="flex flex-col items-center justify-center border-b-2 border-primary text-primary pb-3 pt-2" href="#">
+<p class="text-sm font-bold">All</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-semibold">Unread</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 pt-2" href="#">
+<p class="text-sm font-semibold">Archived</p>
+</a>
+</div>
+</div>
+<!-- Messages List -->
+<div class="flex-1 overflow-y-auto">
+<!-- Message Item 1 -->
+<div class="flex gap-4 px-4 py-4 hover:bg-primary/5 cursor-pointer border-b border-primary/5">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border-2 border-primary/20" data-alt="Professional portrait of a male customer Alex Rivera" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDMVMWOlp3Yq2hyKCpRJa5o6ycfV3hzWR5xJ77lB0S2op5SI8YqHgdDx4lAUxjpmbg7FmRSLzUZCsitVAn5HevqdVKrZG8f_NLTTaenIS2frSnrIyVu9W8rc8VbPV91IeJJyEXEtsNZhbnw2cUDoqIfJxS-0dMNrTZDYpBhfvP_GQqbxz9ZvwTgDXiTyfJdcNMXhDPmXlhJ6KJFz1GfHufYRgXVoGAEXqFYkYLu_4Nky7IK03NW61EytbEVnLPLAeq4eBdQkH0IZuuG");'></div>
+<div class="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-green-500 border-2 border-background-light dark:border-background-dark"></div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-base font-bold truncate">Alex Rivera</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs whitespace-nowrap">10:30 AM</p>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/10 text-primary text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-primary/20">Sunset Surf Lessons</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-medium truncate">Hey, is the 2 PM surf lesson still available for tomorrow?</p>
+</div>
+</div>
+<!-- Message Item 2 -->
+<div class="flex gap-4 px-4 py-4 hover:bg-primary/5 cursor-pointer border-b border-primary/5 bg-primary/5">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border-2 border-primary/20" data-alt="Close up of a female customer Maria Santos" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNyS6W1QTbdFnrwxc3VHzJL02JEW0ImeJxD8Y44-q3AQ98cIXaAZBs0Hicw08itI06wcAouwpp_79uazVWkSlFadp40kVtgbC13PNNBwYem0rphKfHcZbBERCUbpZvyokLlosb7EyeIRNs4whZV2uzdlAcDlPbbVZE7QqJqBJ1LIvh1Sq2SRWyzD5I6qN26SKwsRDtiL4HMGk-irDBu-59D2w7UhvJ9i68zfKeDwbbQnpM51SkjYUUSklDNZDPskoFcP2IeWnoRi3W");'></div>
+<div class="absolute top-0 right-0 h-3 w-3 rounded-full bg-primary"></div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-base font-bold truncate">Maria Santos</p>
+<p class="text-primary text-xs font-bold whitespace-nowrap uppercase">9:15 AM</p>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/10 text-primary text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-primary/20">Deep Tissue Massage</span>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-bold truncate">I'd like to book a 90-minute session please.</p>
+</div>
+</div>
+<!-- Message Item 3 -->
+<div class="flex gap-4 px-4 py-4 hover:bg-primary/5 cursor-pointer border-b border-primary/5">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border-2 border-primary/20" data-alt="Casual headshot of male customer Jordan Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDEHI-PhY8M6WbpupJpTulC4gYVDjLWReNziIIfLQg4D6lejZlQPNcb8MyguY4JzOfiHXMWZ8jr7i7EL2VDC8XFDTlRUb4ABnHP-zZ7j5QHgmDZMab9Vms9CQUudMfK3Ox4M-6Waskt_Hof1bFxqym1u4nEEy8NcuOB6qOrwEI_JtzEzXcdSwWnJl-7hho8qRp9LksIr6mfI2V4Au1IlA183kGAInq3lLbW_Kh0ayW1GiZMVrxrJiTs3KCxOO3HHPr3sQNixA5tDFIH");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-base font-bold truncate">Jordan Smith</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs whitespace-nowrap">Yesterday</p>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/10 text-primary text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-primary/20">Sunset Surf Lessons</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-normal truncate">Thanks for the great lesson today! We'll be back.</p>
+</div>
+</div>
+<!-- Message Item 4 -->
+<div class="flex gap-4 px-4 py-4 hover:bg-primary/5 cursor-pointer border-b border-primary/5">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border-2 border-primary/20" data-alt="Portrait of female customer Sarah Wilson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCLPVuqo1_67hL5eHzrQMVxD61CVQnGxSWDkR2ovkO_03ZEkRxM2oT_BVgZ7UfvfbqxbIub4mcfzYOYnfZ1BItQCw0OL-vpX8KBu4KeLWsHLQ8j9oJSc3CdSJ6A1-GTDl9-eU9_cFzghsPIbWb7ZuCUHNTmfYupbgTCno2_NMjCNWNIzCUdaKlPAd56d13DKoyYKGpDLJBK5gCarRw0w-j70iQlX3uPvIv0Kyp2_NV6JnvOurYqPOecymcTEhDqCYdjuLr9zryp5Hu9");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-base font-bold truncate">Sarah Wilson</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs whitespace-nowrap">Tuesday</p>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/10 text-primary text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-primary/20">Deep Tissue Massage</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-normal truncate">Do you have any openings for Friday evening?</p>
+</div>
+</div>
+<!-- Message Item 5 -->
+<div class="flex gap-4 px-4 py-4 hover:bg-primary/5 cursor-pointer border-b border-primary/5">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border-2 border-primary/20" data-alt="Customer avatar profile image for David Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBce9vWgmbdHr1FgPYbNWltZt588RKj3oh1GvTVBbGKUIrBCHwqcuky0NLbMAfol-UeR9FK-2Vvc8PhvpzD_3GX_r-lDDqLL01OTeyk7JBmis9guVBM_J7S_fqT8SZgC1tENZoQyJqOFNPPhfG5jbPTSmnAc6QRVoXUV-r5MDYSw4TphknGFootXocZ-Kq1XmC6jfwM-sS6-DuPF-tGODQZivuE22JKKxY8IANWsjUhyCo60FMU0mWhmC1ohlpsL1kc6tyBWSaSLraN");'></div>
+</div>
+<div class="flex flex-1 flex-col justify-center min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<p class="text-base font-bold truncate">David Chen</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs whitespace-nowrap">Oct 12</p>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/10 text-primary text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-primary/20">Sunset Surf Lessons</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-normal truncate">Where is the meeting point exactly?</p>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="absolute bottom-24 right-6 h-14 w-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">edit_square</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="border-t border-primary/10 bg-background-light dark:bg-background-dark px-4 pb-6 pt-2">
+<div class="flex gap-2">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">home</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wider">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">bar_chart</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wider">Analytics</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill-[1]">chat_bubble</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wider">Messages</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</div>
+<p class="text-[10px] font-bold uppercase tracking-wider">Profile</p>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Jaco Connect - Eat &amp; Drink</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-white dark:bg-background-dark shadow-xl overflow-x-hidden">
+<!-- Header -->
+<div class="flex items-center p-4 pb-2 justify-between sticky top-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<div class="flex size-10 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Eat &amp; Drink</h2>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-800/50">
+<div class="flex items-center justify-center pl-4 text-slate-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden border-none bg-transparent focus:outline-0 focus:ring-0 h-full placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 pl-2 text-base font-normal leading-normal text-slate-900 dark:text-slate-100" placeholder="Search restaurants, cafes..."/>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 p-4 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1 rounded-full bg-primary text-white px-4 shadow-sm">
+<span class="text-sm font-medium">Cuisine</span>
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 text-slate-700 dark:text-slate-300">
+<span class="text-sm font-medium">Price</span>
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 text-slate-700 dark:text-slate-300">
+<span class="text-sm font-medium">Rating</span>
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 text-slate-700 dark:text-slate-300">
+<span class="text-sm font-medium">Open Now</span>
+</button>
+</div>
+<!-- Restaurant List -->
+<div class="flex flex-col gap-6 p-4 pb-24">
+<!-- Card 1 -->
+<div class="group flex flex-col rounded-xl bg-white dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="relative w-full aspect-[16/9] bg-slate-200 dark:bg-slate-700">
+<img class="w-full h-full object-cover" data-alt="Vibrant organic smoothie bowl with fresh fruit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDddQJTeQ3tE8DZUS8w0_bmAk35_u_4KCMzBn0FnHjEF6ZfpiiOiRu6SlCZnDST00yde9tZOSycIkqnJ9Eb01G-IpRxEOuznnEQaQyoi2vVITRgkorRViaCH2ficnS_cRauVlpQYWptSmBHvecew0hyvy-iSCYA_EeqnRmBuQK7Gg6TGwsT1Ewv_iPMznb7qfbsY3qcsp3Zw4MZrDstQ8dmsm7F-xn8NKfjQRqVXRGf2Her5wdrB6i7XUh9V5O4JGq1lxl91bub_Jxg"/>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur p-1.5 rounded-full shadow-md cursor-pointer">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100 text-xl">favorite</span>
+</div>
+</div>
+<div class="flex flex-col p-4 gap-2">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-primary text-xs font-bold uppercase tracking-wider">Organic</span>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">Pura Vida Smoothie Bar</h3>
+</div>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tight">Open Now</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="font-bold ml-0.5">4.8</span>
+</div>
+<span>(210 reviews)</span>
+<span>•</span>
+<span>$$</span>
+</div>
+<div class="flex items-center gap-1 text-sm text-slate-500">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>0.5 km away</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col rounded-xl bg-white dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="relative w-full aspect-[16/9] bg-slate-200 dark:bg-slate-700">
+<img class="w-full h-full object-cover" data-alt="Plate of gourmet street tacos with lime" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe4SzF6KXsDmkeEEJL3k0pPxeqGgvWhWOLWCN59jQyajEzIfgR4-emL2Al8kGMauGrE8ftMfrLvDQI9y-8_EDZ23aQA9ITBuNJeKqh42tKPbDErSlUNhqQjdJQMr0YaK2YDPzqC8DV5vIdsTVYtyoWYzxXlp8uJBTjcJiKMckVPj0bqesnFsSe3FwtNNADv1QFgXBcnZVRCYajyog5djqb71pgW-_TTg6Q-UbbYmRejgaSFUyTdxPV6MRmRxvIgRFJeq6yhBr6vOgU"/>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur p-1.5 rounded-full shadow-md cursor-pointer text-primary">
+<span class="material-symbols-outlined text-xl fill-1">favorite</span>
+</div>
+</div>
+<div class="flex flex-col p-4 gap-2">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-primary text-xs font-bold uppercase tracking-wider">Mexican</span>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">Jaco Taco</h3>
+</div>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tight">Open Now</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="font-bold ml-0.5">4.6</span>
+</div>
+<span>(1.2k reviews)</span>
+<span>•</span>
+<span>$</span>
+</div>
+<div class="flex items-center gap-1 text-sm text-slate-500">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>1.2 km away</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col rounded-xl bg-white dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="relative w-full aspect-[16/9] bg-slate-200 dark:bg-slate-700">
+<img class="w-full h-full object-cover" data-alt="Modern upscale Asian fusion restaurant interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmcjV2S8tC7ZeHOVsuEApOryNFiqvtDZc2ljGOxOvpb1SZraSlS2TUddM2GcZw6_w8reQ8k0ccHx-VGfmfe3QvuozLHQBASmhndFW-y5jiVWBCria4WzkML_Z6rGM1MHUR21R1uQQoiLxwsY4jXh75ZadWlsm2KlZI8CedAjGpHcFioNzoIl7LLdATGab37CyYI7npLwIBbx_vHabLuWSpw9eLSmKRAaNPDs9YB2LZGF_3G23CwouUQFwvHohaLe9cf7RkDgMsKQaO"/>
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur p-1.5 rounded-full shadow-md cursor-pointer">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100 text-xl">favorite</span>
+</div>
+</div>
+<div class="flex flex-col p-4 gap-2">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-primary text-xs font-bold uppercase tracking-wider">Asian Fusion</span>
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">Lemon Grass</h3>
+</div>
+<span class="bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tight">Closed</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined text-sm fill-1">star</span>
+<span class="font-bold ml-0.5">4.9</span>
+</div>
+<span>(85 reviews)</span>
+<span>•</span>
+<span>$$$</span>
+</div>
+<div class="flex items-center gap-1 text-sm text-slate-500">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>0.8 km away</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom NavBar -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md flex gap-2 border-t border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-background-dark/90 backdrop-blur-lg px-4 pb-6 pt-2 z-20">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-medium leading-normal">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">explore</span>
+<p class="text-[10px] font-medium leading-normal">Explore</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<p class="text-[10px] font-medium leading-normal">Bookings</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<p class="text-[10px] font-medium leading-normal">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<p class="text-[10px] font-medium leading-normal">Profile</p>
+</a>
+</div>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fill-1 {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</body></html>

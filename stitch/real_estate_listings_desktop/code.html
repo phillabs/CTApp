@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DreamHome - Real Estate Listings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "secondary": "#13a7ec",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-20 items-center justify-between gap-8">
+<!-- Logo -->
+<div class="flex items-center gap-2">
+<div class="bg-primary p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-white text-2xl">home_work</span>
+</div>
+<h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Dream<span class="text-primary">Home</span></h1>
+</div>
+<!-- Search Bar -->
+<div class="flex-1 max-w-md hidden md:block">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 py-2.5 pl-10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:ring-1 focus:ring-primary sm:text-sm" placeholder="Search by city, neighborhood, or ZIP code..." type="text"/>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden lg:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Buy</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors border-b-2 border-primary pb-1" href="#">Rent</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Sell</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Mortgage</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Agents</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden sm:flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+                        List Property
+                    </button>
+<div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border-2 border-slate-100 dark:border-slate-800">
+<img class="h-full w-full object-cover" data-alt="User profile picture of a smiling professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXr3umBBf-y3vOGhgfXKeDBiLkOtnBMligsR6lzhiFpWM895jd86JxvwNGW2D0o3Nai0LEEk6U-AaOoVmGuOsnoMiLTBIH6dDk_BuYXoVNjJDjlF058YdXsUDh4w5H_mYsKLMePYbvmtQC1dL6ezPTmFIGfYwRzoNaGWiejyvyUrj3TJ24V7lsO-bDTOV75O6eo2-polr3XsuRS5xyIlI24aJMhnpvVrhy3bv9wnN6qfYl3unjL0Lbiw28F1cVkR5sUetwHh8Asrqk"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Advanced Filters Top Bar -->
+<div class="mb-8 flex flex-wrap items-center gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 pr-4 border-r border-slate-200 dark:border-slate-800">
+<span class="material-symbols-outlined text-primary">tune</span>
+<span class="text-sm font-bold">Filters</span>
+</div>
+<!-- Filter Dropdowns -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary transition-all group">
+<span class="text-sm font-medium">Price Range</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary transition-all group">
+<span class="text-sm font-medium">Property Type</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary transition-all group">
+<span class="text-sm font-medium">Beds &amp; Baths</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">keyboard_arrow_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary transition-all group">
+<span class="text-sm font-medium">Square Feet</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-xl">keyboard_arrow_down</span>
+</button>
+<div class="flex-1"></div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-secondary/10 text-secondary border border-secondary/20 hover:bg-secondary/20 transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+<span class="text-sm font-bold">Save Search</span>
+</button>
+</div>
+<!-- Content Area: Listings & Title -->
+<div class="flex flex-col gap-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Apartments for Rent in <span class="text-primary">San Francisco, CA</span></h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1 font-medium">Showing 1,240 results based on your criteria</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm text-slate-500 font-medium">Sort by:</span>
+<select class="rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-1.5 pl-3 pr-10 text-sm focus:ring-primary focus:border-primary">
+<option>Newest First</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Most Popular</option>
+</select>
+</div>
+</div>
+<!-- Grid Layout for Desktop -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern minimalist living room with orange accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC11bboa-552aKnF8AtBCsLsqPJQ6XU2DdNmVrLqThlie5hMPHyxeeFbzgLr6gTO-FOAqgmJQZReznxp4VhqgHsiaSaB0Bi9mNlR4NgHuIEvnANbMF4unc88xt8KBhb9cqsnl3wTAaX4oEH9wkAO3Qjz01YjGxlOG_FqJ7LofgiDCdP9lz8w0E983ygAgGHFIVkMGLh8CliBEKyPBRNfqWxJeJrPG_iwakLOELx4a8OxXjfdKWfcKwuleOJlNB-LK4-_AIQ2geK2wVy"/>
+<div class="absolute top-3 left-3">
+<span class="bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">New Listing</span>
+</div>
+<button class="absolute top-3 right-3 h-8 w-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-xl font-black text-slate-900 dark:text-white">$3,450<span class="text-sm font-medium text-slate-500">/mo</span></h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-3 truncate">202 Ocean Ave, Mission District</p>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bed</span>
+<span class="text-xs font-bold">3 bds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bathtub</span>
+<span class="text-xs font-bold">2 ba</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">square_foot</span>
+<span class="text-xs font-bold">1,500 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Bright modern bedroom with high ceilings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4fBacdYT4KOqzfWfI7utls86PYLSbH2v8qQCgKPVnYI422DqPUkwICqJ65FtNh7GnikViPTWVf9jdEOn0RI8_HZ5VBnTbmytGMb3-WytaWGdvXz-qsPyib1gVWNUaeLOiOrnBIx1_u_55TtzKgdvmWBNw-86N3PUvkbYHvRvIx7WnOlRS9YHW-xY4D4mIFxMLlaFSXgM4Ero514CrIf-zEVqp6eX9EAAmjFSMfRXYArBFWrN9d-dHn_U9SETAT96yorbTOSF88iPP"/>
+<div class="absolute top-3 left-3">
+<span class="bg-secondary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">Tour Available</span>
+</div>
+<button class="absolute top-3 right-3 h-8 w-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-xl font-black text-slate-900 dark:text-white">$2,100<span class="text-sm font-medium text-slate-500">/mo</span></h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-3 truncate">456 Castro St, Castro Heights</p>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bed</span>
+<span class="text-xs font-bold">2 bds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bathtub</span>
+<span class="text-xs font-bold">1 ba</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">square_foot</span>
+<span class="text-xs font-bold">950 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Luxury kitchen with dark wood cabinets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJhisd7rirM11QX7H5jvkPrqeL--ATJAkVi8yENtogAaAQ_wrNloDu_PdLYGaKWvfzwGlwSrhG16OBXEs7i9NiBamHUCu20-XCO458pgDkJTjlxSCCDw1QCFK20rVUitkV3mIz1AKu_Vck2UUsyguuzfyleSUu5pIdkf-jVDzr3OdMEsG873VkWNiSzEVwns9mO5Ie_B5jdUdz088NrwSeXv-du9NWaTkgtu-6ShZYhmc1F0RPIskhjfqvKzS-HK-UDpvCrk1d1aNn"/>
+<button class="absolute top-3 right-3 h-8 w-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-xl font-black text-slate-900 dark:text-white">$5,200<span class="text-sm font-medium text-slate-500">/mo</span></h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-3 truncate">789 Marina Blvd, Marina District</p>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bed</span>
+<span class="text-xs font-bold">4 bds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bathtub</span>
+<span class="text-xs font-bold">3 ba</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">square_foot</span>
+<span class="text-xs font-bold">2,800 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Spacious open plan loft apartment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbgp3uxF75iXi_DQZuECPvWmJitw25oyeJ1j97mGcEVhdgDRgG1BsS44FOMfCBTRZOXP8CdEixDioZYSGV-M4lVjwL8P0KShcbpJolm2_FOzkflCxx2sKU2VHY8fuwOBR-V8Ykpb39hhtrkYo1MsloMm6L9cn4COz_4Fhqh_TlqIK9W1oacaSkY2gPXGZPih_1DOms_2yiYdZqx1LwFQTI_3dtriSIeuRsUwBuicrp_uID1DNYX3yfQtrzrG_CyCKhGSkD0VhYc49a"/>
+<div class="absolute top-3 left-3">
+<span class="bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">Price Drop</span>
+</div>
+<button class="absolute top-3 right-3 h-8 w-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-xl font-black text-slate-900 dark:text-white">$1,850<span class="text-sm font-medium text-slate-500">/mo</span></h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-3 truncate">101 Post St, Union Square</p>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bed</span>
+<span class="text-xs font-bold">1 bds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bathtub</span>
+<span class="text-xs font-bold">1 ba</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">square_foot</span>
+<span class="text-xs font-bold">700 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern dining room with panoramic views" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmjRAiWIwMLP_5f_ilI7cR7SlAXre_9A3oigFPtvEHZ1_plcUxe_W8zJkxDnyD9qart1qJvmCg0Xpj8lVp32vZnL5W8vbbdD9zHEsLL4_IuzuE-845Dbqv_3E4zUwuSEC8Ve7qgoHrzCxawrKzSNlKIv_QhE7Hp3HPeFJ9sy7HJXSD_8n9HNtC7JNDYVNoA9fSVpkxFlYhMq0dAGMFbFyO2PqZigYSpRpM3nUEeWcJ5JdoktO6axzvYGwEhwasRX6kxUclsJ0o2-H"/>
+<button class="absolute top-3 right-3 h-8 w-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-xl font-black text-slate-900 dark:text-white">$4,200<span class="text-sm font-medium text-slate-500">/mo</span></h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-3 truncate">303 Market St, Financial District</p>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bed</span>
+<span class="text-xs font-bold">2 bds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bathtub</span>
+<span class="text-xs font-bold">2 ba</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">square_foot</span>
+<span class="text-xs font-bold">1,100 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Sunlit minimalist studio apartment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHhn_G4PT4tVtmidcm0xfMzN8tn4ybH7IPVPQcRKCDVsq7dl1ZvNRKqLpbjrN8Xz74aeuPgDEIl9X3hxL789_kRxXEEeFtCBCYATreEQpZ2mB1lR632nx5Cir8Edjg-Aguk_65mKCFKEEjqa4B6k5_tVsgBtyqMAI5VryZHI16OBYHh8Cm_9h7PSpYBZeWL4myVezInhIXHDOsbHm2TKo8_kFJK6_5Z9u5xkciNYLNtgfxpQ5O-mDvmIE40C92YMz4umg-jziQ5dAe"/>
+<button class="absolute top-3 right-3 h-8 w-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-xl font-black text-slate-900 dark:text-white">$3,800<span class="text-sm font-medium text-slate-500">/mo</span></h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-3 truncate">123 Mission St, SoMa</p>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bed</span>
+<span class="text-xs font-bold">3 bds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bathtub</span>
+<span class="text-xs font-bold">2 ba</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">square_foot</span>
+<span class="text-xs font-bold">1,500 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 7 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern condo interior with view of the city" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9PzhrRc3_C5JtZFnzxni5J_zDB0x1CIc_pZY-paw6rmUSj9032w_jRjbtilcuF-zfGOkm0pCnBCO2C_MtmXTgjsvBngbsojISxg-3yiGgpNV_-XcAeNk9qvFR0G-UHR_EvCwkZ_9RKOtUUY54mHPhktTZzU_S5UQ0aFVzTjF0PCkG7eSlbiSf86gwjYeMyiVegKuQICzzgRBuxtyfz6z00VPWlqOd-8gd7Spai_uCaOl7UrNdqYfZaIXVRxsCJcFhIVyZNXereNTo"/>
+<button class="absolute top-3 right-3 h-8 w-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-xl font-black text-slate-900 dark:text-white">$2,900<span class="text-sm font-medium text-slate-500">/mo</span></h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-3 truncate">555 Haight St, Lower Haight</p>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bed</span>
+<span class="text-xs font-bold">2 bds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bathtub</span>
+<span class="text-xs font-bold">1 ba</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">square_foot</span>
+<span class="text-xs font-bold">1,050 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 8 -->
+<div class="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Luxury penthouse balcony with sunset view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7jqPntXhlOdtFiPY4NL4dwXp8xvIF8w99cK6pO3EJLWjMHfST-X3lp9eLwqMKx2lMRB-qtahKo1FQ5MyN_FS9smWLha9vCxsIH8axbAftyh4O4WI5zCmf5oRIP_E9iiYNqvwH1qiil425ygcUllCCou_I_JroOIRpfmno0hPVDvibUuTR30xc5KpMfJ0FduOAAG1TJm9qfMGOAbUDeP2Vdx9VoNdoqBA6MeLq1xMiMJrpglwtyPlr5NVBv7VbAPQ1xBhivNEW5DvV"/>
+<button class="absolute top-3 right-3 h-8 w-8 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-xl font-black text-slate-900 dark:text-white">$6,500<span class="text-sm font-medium text-slate-500">/mo</span></h3>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-3 truncate">888 California St, Nob Hill</p>
+<div class="flex items-center gap-4 text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bed</span>
+<span class="text-xs font-bold">3 bds</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">bathtub</span>
+<span class="text-xs font-bold">3 ba</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-lg">square_foot</span>
+<span class="text-xs font-bold">2,200 sqft</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-center gap-2 py-10">
+<button class="h-10 w-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-xl bg-primary text-white font-bold shadow-lg shadow-primary/20">1</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-primary hover:border-primary transition-all font-bold">2</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-primary hover:border-primary transition-all font-bold">3</button>
+<span class="px-2 text-slate-400">...</span>
+<button class="h-10 w-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-primary hover:border-primary transition-all font-bold">12</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Map View Toggle (Floating Action Button) -->
+<button class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-slate-900 text-white px-6 py-3 shadow-2xl hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined">map</span>
+<span class="text-sm font-bold uppercase tracking-widest">Map View</span>
+</button>
+</body></html>
